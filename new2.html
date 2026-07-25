@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Yasith N | Digital Marketing Executive</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Fraunces (headline) + Inter (body/UI) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Warm, high-energy palette: sunset gradient for impact zones, cream surfaces for readable body copy */
+            --paper: #fdf5ea;
+            --surface: #fffaf1;
+            --ink: #2c1420;
+            --ink-soft: #6b4a52;
+            --ink-faint: #9c7d80;
+            --line: #eeddc6;
+
+            --plum: #4a1440;
+            --magenta: #b8285f;
+            --coral: #f4623a;
+            --gold: #f9a825;
+
+            --gradient-sunset: linear-gradient(120deg, #3d1140 0%, #93245f 32%, #e8532f 68%, #f9a825 100%);
+            --gradient-soft: linear-gradient(135deg, #fff3df 0%, #ffe3d1 100%);
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        a { color: var(--coral); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--paper); }
+        ::-webkit-scrollbar-thumb { background: var(--magenta); border-radius: 10px; }
+
+        :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            background: rgba(253, 245, 234, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            padding: 1.1rem 0;
+            transition: all 0.25s ease;
+        }
+        .navbar.scrolled { padding: 0.7rem 0; box-shadow: 0 4px 20px rgba(44, 20, 32, 0.08); }
+
+        .navbar-brand {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--ink) !important;
+            letter-spacing: -0.02em;
+        }
+        .navbar-brand span { color: var(--coral); }
+
+        .nav-link {
+            color: var(--ink-soft) !important;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 0 4px;
+            padding: 0.4rem 0.9rem !important;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover, .nav-link.active { color: #fff !important; background: var(--coral); }
+
+        .navbar-toggler { border: 1px solid var(--line); }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(44, 20, 32, 0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+        .navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(244, 98, 58, 0.25); }
+
+        /* ---------- Hero (sunset gradient — the signature moment) ---------- */
+        .hero {
+            min-height: 94vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            padding-bottom: 60px;
+            background: var(--gradient-sunset);
+            background-size: 200% 200%;
+            animation: gradientShift 14s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 40%; }
+            50% { background-position: 100% 60%; }
+            100% { background-position: 0% 40%; }
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.10), transparent 45%);
+            pointer-events: none;
+        }
+
+        .eyebrow-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(6px);
+        }
+        .eyebrow-badge::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: #7ee787;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #7ee787;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 6vw, 4.1rem);
+            font-weight: 700;
+            line-height: 1.12;
+            margin-bottom: 1.4rem;
+            letter-spacing: -0.02em;
+            color: #fff;
+            text-shadow: 0 2px 18px rgba(0,0,0,0.15);
+        }
+        .hero-title .accent-text {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 2.5rem;
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .btn-primary-custom {
+            background: #fff;
+            border: 2px solid #fff;
+            padding: 0.85rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--plum);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary-custom:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            color: var(--plum);
+        }
+
+        .btn-outline-light {
+            border: 2px solid rgba(255,255,255,0.55) !important;
+            color: #fff !important;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 0.85rem 1.6rem;
+            transition: all 0.2s ease;
+        }
+        .btn-outline-light:hover { border-color: #fff !important; background: rgba(255,255,255,0.15) !important; color: #fff !important; }
+
+        .hero-img-container { position: relative; }
+        .hero-img-container::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 108%; height: 108%;
+            background: radial-gradient(var(--gold), transparent 70%);
+            opacity: 0.28;
+            filter: blur(45px);
+            z-index: -1;
+        }
+        .hero-img {
+            width: 320px; height: 320px;
+            border-radius: 24px;
+            object-fit: cover;
+            border: 6px solid rgba(255,255,255,0.85);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .stat-number { color: #fff; }
+        .hero .stat-label { color: rgba(255,255,255,0.7); }
+        .stat-box { text-align: center; }
+        .stat-number {
+            font-family: 'Fraunces', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            display: block;
+            line-height: 1;
+        }
+        .stat-label {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 0.78rem;
+        }
+
+        /* ---------- Sections & headers ---------- */
+        section { padding: 90px 0; }
+        .section-header { margin-bottom: 3.5rem; }
+
+        .section-eyebrow {
+            display: block;
+            color: var(--coral);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title-bg {
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* ---------- Cards ---------- */
+        .glass-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 2.2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 2px 10px rgba(44, 20, 32, 0.05);
+        }
+        .glass-card:hover {
+            border-color: rgba(244, 98, 58, 0.4);
+            box-shadow: 0 18px 36px rgba(44, 20, 32, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .skill-badge {
+            background: var(--gradient-soft);
+            border: 1px solid var(--line);
+            color: var(--magenta);
+            padding: 0.55rem 1.1rem;
+            border-radius: 30px;
+            margin: 5px 6px 0 0;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+        }
+        .skill-badge:hover { border-color: var(--coral); background: var(--coral); color: #fff; }
+
+        /* ---------- Stats-style icon accents ---------- */
+        .icon-chip {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-sunset);
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ---------- Timeline / Experience ---------- */
+        .timeline-item { position: relative; padding-left: 1.9rem; border-left: 2px solid var(--line); }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px; top: 5px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--coral);
+            box-shadow: 0 0 0 4px rgba(244, 98, 58, 0.18);
+        }
+        .timeline-date {
+            color: var(--magenta);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .timeline-item h3 { font-size: 1.35rem; margin-bottom: 0.2rem; }
+        .timeline-item ul { padding-left: 1.15rem; }
+        .timeline-item li { margin-bottom: 0.6rem; color: var(--ink-soft); line-height: 1.6; }
+
+        /* ---------- Education band ---------- */
+        .edu-card {
+            background: var(--gradient-sunset);
+            border: none;
+            color: #fff;
+        }
+        .edu-card h4, .edu-card p { color: #fff; }
+        .edu-card p { color: rgba(255,255,255,0.82) !important; }
+        .edu-card i { color: var(--gold) !important; }
+
+        /* ---------- Contact ---------- */
+        .form-control {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--ink);
+            padding: 0.85rem 1.1rem;
+            font-size: 0.98rem;
+        }
+        .form-control:focus {
+            background: #fff;
+            border-color: var(--coral);
+            box-shadow: 0 0 0 4px rgba(244, 98, 58, 0.14);
+            color: var(--ink);
+        }
+        .form-control::placeholder { color: var(--ink-faint); }
+
+        .social-btn {
+            width: 46px; height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-soft);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            color: var(--magenta);
+            margin: 0 6px 0 0;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .social-btn:hover { background: var(--gradient-sunset); border-color: transparent; color: #fff; transform: translateY(-3px); }
+
+        /* ---------- Footer ---------- */
+        footer { border-top: 1px solid var(--line); padding: 3rem 0 2rem; margin-top: 3rem; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 991px) {
+            section { padding: 70px 0; }
+            .hero { min-height: auto; padding-top: 110px; text-align: center; }
+            .hero-subtitle { margin-left: auto; margin-right: auto; }
+            .hero-img-container { margin-top: 3rem; }
+            .d-flex.flex-wrap.gap-3 { justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-img { width: 240px; height: 240px; }
+            .glass-card { padding: 1.6rem; }
+            .stat-number { font-size: 2.1rem; }
+            section { padding: 56px 0; }
+            .section-header { margin-bottom: 2.2rem; }
+            .btn-primary-custom, .btn-outline-light { width: 100%; text-align: center; }
+            .d-flex.flex-wrap.gap-3 { flex-direction: column; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2.1rem; }
+            .navbar-brand { font-size: 1.3rem; }
+            .glass-card { padding: 1.3rem; border-radius: 14px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">YASITH<span> N</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <span class="eyebrow-badge">Available for Projects</span>
+                    <h1 class="hero-title">Crafting Brands Into <span class="accent-text">Conversations.</span></h1>
+                    <p class="hero-subtitle">I'm Mohammed Yasith N, a Digital Marketing Executive who blends creative content, paid ad strategy, and data-driven decisions to grow brand visibility and engagement.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#contact" class="btn btn-primary-custom">Get in Touch</a>
+                        <a href="#experience" class="btn btn-outline-light">View Experience</a>
+                    </div>
+
+                    <div class="row mt-5 pt-4 border-top" style="border-color: rgba(255,255,255,0.2) !important;">
+                        <div class="col-4 stat-box">
+                            <span class="stat-number">1+</span>
+                            <span class="stat-label">Years Exp</span>
+                        </div>
+                        <div class="col-4 stat-box">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Ad Platforms</span>
+                        </div>
+                        <div class="col-4 stat-box">
+                            <span class="stat-number">7+</span>
+                            <span class="stat-label">Tools</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="hero-img-container">
+                        <img src="profile.jpeg" alt="Mohammed Yasith N" class="hero-img img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="glass-card" data-aos="fade-up">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 mb-4 mb-lg-0 text-center">
+                        <span class="icon-chip"><i class="fas fa-bullhorn"></i></span>
+                    </div>
+                    <div class="col-lg-8">
+                        <span class="section-eyebrow">About Me</span>
+                        <h2 class="section-title-bg mb-4">The short version</h2>
+                        <p class="lead" style="color: var(--magenta); font-style: italic; font-family: 'Fraunces', serif; font-weight: 500;">"Creative and results-oriented Digital Marketing Executive with a passion for turning brands into conversations."</p>
+                        <p style="color: var(--ink-soft);">I bring hands-on experience in social media management, poster designing, video editing, Google Ads, Meta Ads, and content creation. Skilled in developing engaging marketing creatives, managing digital campaigns, and crafting compelling visual content to boost brand awareness and audience engagement. Proficient in designing professional presentations and promotional materials while supporting organizational branding goals. A quick learner with strong communication, creativity, and teamwork skills.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-eyebrow">What I Work With</span>
+                <h2 class="section-title-bg">Skills &amp; Tools</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card">
+                        <span class="icon-chip"><i class="fas fa-hashtag"></i></span>
+                        <h4>Content &amp; Social</h4>
+                        <p class="small mb-4" style="color: var(--ink-faint);">Building brand presence through content and community.</p>
+                        <div class="skills-wrap">
+                            <span class="skill-badge">Social Media Marketing</span>
+                            <span class="skill-badge">SEO Content Writing</span>
+                            <span class="skill-badge">PPT Creation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card">
+                        <span class="icon-chip"><i class="fas fa-palette"></i></span>
+                        <h4>Creative Design</h4>
+                        <p class="small mb-4" style="color: var(--ink-faint);">Visual storytelling through design and video.</p>
+                        <div class="skills-wrap">
+                            <span class="skill-badge">Poster Designing</span>
+                            <span class="skill-badge">Video Editing</span>
+                            <span class="skill-badge">Canva</span>
+                            <span class="skill-badge">Photoshop</span>
+                            <span class="skill-badge">Illustrator</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card">
+                        <span class="icon-chip"><i class="fas fa-chart-line"></i></span>
+                        <h4>Ads &amp; Analytics</h4>
+                        <p class="small mb-4" style="color: var(--ink-faint);">Running and optimizing paid campaigns with data.</p>
+                        <div class="skills-wrap">
+                            <span class="skill-badge">Google Ads</span>
+                            <span class="skill-badge">Meta Ads Manager</span>
+                            <span class="skill-badge">Power BI</span>
+                            <span class="skill-badge">Microsoft Excel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-eyebrow">Where I've Worked</span>
+                <h2 class="section-title-bg">Experience</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="glass-card">
+                        <div class="timeline-item">
+                            <span class="timeline-date">2025 – Present</span>
+                            <h3 class="mt-2">Digital Marketing Executive</h3>
+                            <p class="mb-3" style="color: var(--magenta); font-weight: 700;">SmartXoft Solutions</p>
+                            <ul>
+                                <li>Managed Instagram &amp; Facebook accounts, planning content and posting Reels, videos, and posts to grow brand visibility.</li>
+                                <li>Designed marketing creatives, posters, and banners using Canva and Photoshop for digital campaigns.</li>
+                                <li>Planned and optimized Google Ads and Meta Ads campaigns, improving CTR, reach, and lead generation.</li>
+                                <li>Managed e-commerce marketplace listings and content to support online sales and brand growth.</li>
+                                <li>Analyzed campaign performance data and refined strategies to boost engagement and ROI.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="glass-card">
+                        <div class="timeline-item">
+                            <span class="timeline-date">2025</span>
+                            <h3 class="mt-2">Client Delivery Associate Intern</h3>
+                            <p class="mb-3" style="color: var(--magenta); font-weight: 700;">FacePrep Campus</p>
+                            <ul>
+                                <li>Coordinated with clients to ensure smooth delivery of training programs and services.</li>
+                                <li>Managed and maintained client data and records using Microsoft Excel for accurate tracking and reporting.</li>
+                                <li>Handled client communication, addressing queries and ensuring timely resolution.</li>
+                                <li>Assisted in lead tracking and client onboarding processes.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="row mt-4">
+                <div class="col-12" data-aos="fade-up">
+                    <div class="glass-card edu-card">
+                        <div class="row align-items-center">
+                            <div class="col-md-1 text-center mb-3 mb-md-0">
+                                <i class="fas fa-graduation-cap fa-2x"></i>
+                            </div>
+                            <div class="col-md-11">
+                                <h4 class="mb-1">B.Sc. Data Science &amp; Analytics</h4>
+                                <p class="mb-0">Sree Saraswathi Thyagaraja College (Affiliated to Bharathiar University) | 2022 – 2025 | CGPA: 6.5 / 10</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages" class="pt-0">
+        <div class="container">
+            <div class="glass-card" data-aos="fade-up">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 mb-4 mb-lg-0">
+                        <span class="section-eyebrow">Communication</span>
+                        <h2 class="section-title-bg mb-0">Languages</h2>
+                    </div>
+                    <div class="col-lg-8">
+                        <span class="skill-badge">Tamil — Fluent</span>
+                        <span class="skill-badge">English — Conversational</span>
+                        <span class="skill-badge">Malayalam — Conversational</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="glass-card" data-aos="fade-up">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <span class="section-eyebrow">Get In Touch</span>
+                        <h2 class="section-title-bg mb-4">Let's Connect</h2>
+                        <p class="mb-5" style="color: var(--ink-soft);">Have a campaign in mind or just want to talk digital marketing? Feel free to reach out!</p>
+
+                        <div class="mb-4 d-flex align-items-center">
+                            <div class="social-btn"><i class="fas fa-envelope"></i></div>
+                            <div class="ms-3">
+                                <h6 class="mb-0" style="color: var(--ink-faint);">Email</h6>
+                                <p class="mb-0">mohammedyasith.dsa@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-center">
+                            <div class="social-btn"><i class="fas fa-phone"></i></div>
+                            <div class="ms-3">
+                                <h6 class="mb-0" style="color: var(--ink-faint);">Phone</h6>
+                                <p class="mb-0">+91 6374613587</p>
+                            </div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-center">
+                            <div class="social-btn"><i class="fas fa-location-dot"></i></div>
+                            <div class="ms-3">
+                                <h6 class="mb-0" style="color: var(--ink-faint);">Location</h6>
+                                <p class="mb-0">Pollachi - 642001, Tamil Nadu</p>
+                            </div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-center">
+                            <div class="social-btn"><i class="fab fa-linkedin-in"></i></div>
+                            <div class="ms-3">
+                                <h6 class="mb-0" style="color: var(--ink-faint);">LinkedIn</h6>
+                                <p class="mb-0">yasith-data</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100 py-3">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="mb-4">
+                <a href="https://linkedin.com/in/yasith-data" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:mohammedyasith.dsa@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+916374613587" class="social-btn"><i class="fas fa-phone"></i></a>
+            </div>
+            <p class="small" style="color: var(--ink-faint);">&copy; 2026 Mohammed Yasith N. Built with Bootstrap &amp; Passion.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 80 });
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('Thank you! Your message has been sent successfully.');
+                btn.innerHTML = 'Message Sent! <i class="fas fa-check"></i>';
+                this.reset();
+                setTimeout(() => {
+                    btn.innerHTML = 'Send Message';
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
